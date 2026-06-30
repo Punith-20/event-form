@@ -144,32 +144,35 @@ public class MainWindow extends JFrame {
 
         // Name
         gbc.gridx = 0; gbc.gridy = 0;
-        JLabel lblName = new JLabel("Full Name:");
+        JLabel lblName = new JLabel("Full Name (Letters & Spaces):");
         lblName.setFont(LABEL_FONT);
         formPanel.add(lblName, gbc);
 
         gbc.gridx = 1;
         txtPartName = new JTextField(15);
+        txtPartName.setForeground(new Color(33, 33, 33));
         formPanel.add(txtPartName, gbc);
 
         // Email
         gbc.gridx = 0; gbc.gridy = 1;
-        JLabel lblEmail = new JLabel("Email Address:");
+        JLabel lblEmail = new JLabel("Email (name@email.com):");
         lblEmail.setFont(LABEL_FONT);
         formPanel.add(lblEmail, gbc);
 
         gbc.gridx = 1;
         txtPartEmail = new JTextField(15);
+        txtPartEmail.setForeground(new Color(33, 33, 33));
         formPanel.add(txtPartEmail, gbc);
 
         // Phone
         gbc.gridx = 0; gbc.gridy = 2;
-        JLabel lblPhone = new JLabel("Phone Number:");
+        JLabel lblPhone = new JLabel("Phone Number (10 Digits):");
         lblPhone.setFont(LABEL_FONT);
         formPanel.add(lblPhone, gbc);
 
         gbc.gridx = 1;
         txtPartPhone = new JTextField(15);
+        txtPartPhone.setForeground(new Color(33, 33, 33));
         formPanel.add(txtPartPhone, gbc);
 
         // Age
@@ -270,6 +273,7 @@ public class MainWindow extends JFrame {
 
         gbc.gridx = 1;
         txtBookEventDetails = new JTextArea(4, 25);
+        txtBookEventDetails.setForeground(new Color(33, 33, 33));
         txtBookEventDetails.setEditable(false);
         txtBookEventDetails.setLineWrap(true);
         txtBookEventDetails.setWrapStyleWord(true);
@@ -444,6 +448,7 @@ public class MainWindow extends JFrame {
 
         gbc.gridx = 1;
         txtEvName = new JTextField(15);
+        txtEvName.setForeground(new Color(33, 33, 33));
         formPanel.add(txtEvName, gbc);
 
         // Description
@@ -454,6 +459,7 @@ public class MainWindow extends JFrame {
 
         gbc.gridx = 1;
         txtEvDesc = new JTextArea(3, 15);
+        txtEvDesc.setForeground(new Color(33, 33, 33));
         txtEvDesc.setFont(LABEL_FONT);
         txtEvDesc.setLineWrap(true);
         txtEvDesc.setWrapStyleWord(true);
@@ -468,6 +474,7 @@ public class MainWindow extends JFrame {
 
         gbc.gridx = 1;
         txtEvDate = new JTextField("2026-12-31", 15);
+        txtEvDate.setForeground(new Color(33, 33, 33));
         formPanel.add(txtEvDate, gbc);
 
         // Capacity
@@ -488,6 +495,7 @@ public class MainWindow extends JFrame {
 
         gbc.gridx = 1;
         txtEvFee = new JTextField("0.00", 15);
+        txtEvFee.setForeground(new Color(33, 33, 33));
         formPanel.add(txtEvFee, gbc);
 
         // Create Button
@@ -542,8 +550,8 @@ public class MainWindow extends JFrame {
         table.setRowHeight(25);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
-        table.getTableHeader().setBackground(PRIMARY_COLOR);
-        table.getTableHeader().setForeground(Color.WHITE);
+        table.getTableHeader().setBackground(new Color(225, 232, 240)); // light gray-blue background
+        table.getTableHeader().setForeground(new Color(33, 33, 33));    // dark column names
         table.setFont(LABEL_FONT);
         table.setGridColor(Color.LIGHT_GRAY);
 
@@ -553,6 +561,7 @@ public class MainWindow extends JFrame {
             @Override
             public Component getTableCellRendererComponent(JTable tbl, Object val, boolean isSel, boolean hasFoc, int row, int col) {
                 Component c = super.getTableCellRendererComponent(tbl, val, isSel, hasFoc, row, col);
+                c.setForeground(new Color(33, 33, 33)); // Dark cell text
                 if (isSel) {
                     c.setBackground(new Color(174, 213, 129, 100)); // light selected color
                 } else {
@@ -712,8 +721,17 @@ public class MainWindow extends JFrame {
         try {
             // Exception handling for basic formats before sending to SQL manager
             if (name.isEmpty()) throw new IllegalArgumentException("Name field cannot be blank.");
+            if (!name.matches("^[a-zA-Z\\s]+$")) {
+                throw new IllegalArgumentException("Name must contain only alphabetic characters and spaces.");
+            }
             if (email.isEmpty()) throw new IllegalArgumentException("Email field cannot be blank.");
+            if (!email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+                throw new IllegalArgumentException("Invalid email format (e.g., name@email.com).");
+            }
             if (phone.isEmpty()) throw new IllegalArgumentException("Phone field cannot be blank.");
+            if (!phone.matches("^\\d{10}$")) {
+                throw new IllegalArgumentException("Phone number must be a 10-digit number (e.g., 9876543210).");
+            }
 
             // Perform DB action
             dbManager.registerParticipant(name, email, phone, age);

@@ -140,11 +140,17 @@ public class DatabaseManager {
         if (name == null || name.trim().isEmpty()) {
             throw new EventRegistrationException("Name cannot be empty.");
         }
+        if (!name.trim().matches("^[a-zA-Z\\s]+$")) {
+            throw new EventRegistrationException("Name must contain only alphabetic characters and spaces.");
+        }
         if (email == null || !email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
             throw new EventRegistrationException("Invalid email format.");
         }
         if (phone == null || phone.trim().isEmpty()) {
             throw new EventRegistrationException("Phone number cannot be empty.");
+        }
+        if (!phone.trim().matches("^\\d{10}$")) {
+            throw new EventRegistrationException("Phone number must be a valid 10-digit number.");
         }
         if (age <= 0 || age > 120) {
             throw new EventRegistrationException("Age must be between 1 and 120.");
